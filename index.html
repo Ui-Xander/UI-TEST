@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Lobby - Cyberpunk UI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: rgba(15, 15, 15, 0.85);
+            --bg-translucent: rgba(0, 0, 0, 0.6);
+            --bg-glass: rgba(30, 30, 30, 0.7);
+            --primary: #E0AA00;
+            --primary-hover: #ffc100;
+            --secondary: #00FFFF;
+            --text-main: #FFFFFF;
+            --text-muted: #AAAAAA;
+            --danger: #FF3333;
+            --font-display: 'Bebas Neue', sans-serif;
+            --font-body: 'Noto Sans SC', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-main);
+            background-color: #111;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .game-container {
+            position: relative;
+            width: 1920px;
+            height: 1080px;
+            background-image: url('images/generated-1776570259633.png');
+            background-size: cover;
+            background-position: center;
+            /* Scale container to fit screen */
+            transform-origin: center center;
+            box-shadow: 0 0 50px rgba(0,0,0,0.8);
+            animation: bgBreath 20s infinite alternate ease-in-out;
+        }
+
+        @keyframes bgBreath {
+            0% { background-size: 100% auto; }
+            100% { background-size: 105% auto; }
+        }
+
+        /* --- Animations --- */
+        @keyframes slideInLeft {
+            from { transform: translateX(-50px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes slideInRight {
+            from { transform: translateX(50px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes slideInTop {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes slideInBottom {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* --- Top Bar --- */
+        .top-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 120px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 60px;
+            z-index: 10;
+        }
+
+        .profile-box {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: var(--bg-glass);
+            backdrop-filter: blur(8px);
+            padding: 10px 20px 10px 10px;
+            border-radius: 8px;
+            border: 2px solid #444;
+            animation: slideInTop 0.6s ease-out;
+            cursor: pointer;
+            transition: border-color 0.3s, transform 0.3s;
+        }
+
+        .profile-box:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background-color: #444;
+            border: 2px solid var(--primary);
+            overflow: hidden;
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .player-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .player-name {
+            font-family: var(--font-display);
+            font-size: 28px;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .badges {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .level-badge {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 30px;
+            height: 30px;
+            background-color: #222;
+            border: 1px solid var(--primary);
+            border-radius: 4px;
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 14px;
+            transform: skewX(-10deg);
+        }
+        
+        .level-badge span {
+            transform: skewX(10deg);
+        }
+
+        .vip-badge {
+            font-family: var(--font-display);
+            color: var(--danger);
+            font-size: 18px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+        }
+
+        /* Currencies */
+        .currencies {
+            display: flex;
+            gap: 24px;
+            animation: slideInTop 0.6s ease-out 0.1s both;
+        }
+
+        .currency {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--bg-translucent);
+            backdrop-filter: blur(4px);
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 1px solid #333;
+        }
+
+        .currency-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+        }
+
+        .diamond-icon {
+            background-color: var(--secondary);
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+            box-shadow: 0 0 10px var(--secondary);
+        }
+
+        .gold-icon {
+            background-color: var(--primary);
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        .currency-amount {
+            font-family: var(--font-display);
+            font-size: 24px;
+            letter-spacing: 1px;
+        }
+
+        .add-btn {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 24px;
+            height: 24px;
+            background-color: #333;
+            border-radius: 50%;
+            color: var(--primary);
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .add-btn:hover {
+            background-color: var(--primary);
+            color: #000;
+            transform: scale(1.1);
+        }
+
+        /* --- Left Panel --- */
+        .left-panel {
+            position: absolute;
+            left: 60px;
+            top: 200px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            z-index: 10;
+        }
+
+        .social-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--bg-translucent);
+            border: 1px solid #666;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: slideInLeft 0.5s ease-out backwards;
+        }
+
+        .social-icon:nth-child(1) { animation-delay: 0.2s; }
+        .social-icon:nth-child(2) { animation-delay: 0.3s; }
+        .social-icon:nth-child(3) { animation-delay: 0.4s; }
+        .social-icon:nth-child(4) { animation-delay: 0.5s; }
+
+        .social-icon:hover {
+            transform: scale(1.15) translateX(10px);
+            background: var(--bg-glass);
+            border-color: var(--secondary);
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+        }
+
+        .icon-shape {
+            background-color: #FFF;
+        }
+
+        .social-icon:nth-child(1) .icon-shape { width: 24px; height: 24px; border-radius: 50%; }
+        .social-icon:nth-child(2) .icon-shape { width: 24px; height: 24px; }
+        .social-icon:nth-child(3) .icon-shape { width: 24px; height: 24px; border-radius: 8px; }
+        .social-icon:nth-child(4) .icon-shape { width: 28px; height: 18px; border-radius: 4px; }
+
+        /* --- Chat Box --- */
+        .chat-box {
+            position: absolute;
+            left: 60px;
+            bottom: 60px;
+            width: 400px;
+            height: 180px;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(5px);
+            border-radius: 8px;
+            border-left: 3px solid var(--secondary);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            gap: 10px;
+            animation: slideInBottom 0.6s ease-out 0.6s backwards;
+            transition: background 0.3s;
+        }
+
+        .chat-box:hover {
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .chat-msg {
+            font-size: 15px;
+            text-shadow: 1px 1px 2px #000;
+            line-height: 1.4;
+        }
+
+        .chat-msg.world { color: #FFF; }
+        .chat-msg.system { color: var(--primary); }
+        .chat-msg.guild { color: var(--secondary); }
+        .chat-msg.user { color: #AAA; font-size: 14px; }
+
+        /* --- Right Navigation --- */
+        .right-nav {
+            position: absolute;
+            right: 0;
+            top: 160px;
+            width: 250px;
+            height: 700px;
+            background: var(--bg-dark);
+            backdrop-filter: blur(10px);
+            border-left: 1px solid #333;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 4px;
+            padding: 24px 0;
+            animation: slideInRight 0.6s ease-out 0.2s backwards;
+        }
+
+        .nav-item {
+            width: 100%;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            padding-left: 40px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 4px;
+            height: 100%;
+            background-color: transparent;
+            transition: background-color 0.3s;
+        }
+
+        .nav-item.active {
+            background-color: var(--primary);
+        }
+
+        .nav-item.active .nav-text {
+            color: #000;
+        }
+
+        .nav-item:not(.active):hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            padding-left: 50px;
+        }
+
+        .nav-item:not(.active):hover::before {
+            background-color: var(--primary);
+        }
+
+        .nav-text {
+            font-family: var(--font-display);
+            font-size: 26px;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            transition: color 0.3s;
+        }
+
+        /* --- Action Button --- */
+        .action-container {
+            position: absolute;
+            right: 320px;
+            bottom: 80px;
+            animation: slideInBottom 0.6s ease-out 0.4s backwards;
+        }
+
+        .start-btn {
+            width: 320px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary) 0%, #B8860B 100%);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transform: skewX(-15deg);
+            box-shadow: 0 10px 30px rgba(224, 170, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .start-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: rgba(255,255,255,0.2);
+            transform: rotate(45deg) translateY(-100%);
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .start-btn:hover {
+            transform: skewX(-15deg) scale(1.05);
+            box-shadow: 0 15px 40px rgba(224, 170, 0, 0.6);
+            background: linear-gradient(135deg, var(--primary-hover) 0%, #D4AF37 100%);
+        }
+
+        .start-btn:hover::after {
+            transform: rotate(45deg) translateY(100%);
+        }
+
+        .start-btn:active {
+            transform: skewX(-15deg) scale(0.98);
+        }
+
+        .start-btn span {
+            font-family: var(--font-display);
+            font-size: 38px;
+            color: #000;
+            transform: skewX(15deg);
+            letter-spacing: 3px;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="game-container" id="gameContainer">
+        
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div class="profile-box">
+                <div class="avatar">
+                    <!-- Placeholder avatar using CSS background if no image -->
+                </div>
+                <div class="player-info">
+                    <div class="player-name">PLAYER ONE</div>
+                    <div class="badges">
+                        <div class="level-badge"><span>12</span></div>
+                        <div class="vip-badge">VIP 5</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="currencies">
+                <div class="currency">
+                    <div class="currency-icon diamond-icon"></div>
+                    <div class="currency-amount">2,346</div>
+                    <div class="add-btn">+</div>
+                </div>
+                <div class="currency">
+                    <div class="currency-icon gold-icon"></div>
+                    <div class="currency-amount">7,986,980</div>
+                    <div class="add-btn">+</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Left Panel (Social) -->
+        <div class="left-panel">
+            <div class="social-icon"><div class="icon-shape"></div></div>
+            <div class="social-icon"><div class="icon-shape"></div></div>
+            <div class="social-icon"><div class="icon-shape"></div></div>
+            <div class="social-icon"><div class="icon-shape"></div></div>
+        </div>
+
+        <!-- Chat Box -->
+        <div class="chat-box">
+            <div class="chat-msg user">World Chat</div>
+            <div class="chat-msg world">[World] xX_Slayer_Xx: LFG hard raid</div>
+            <div class="chat-msg system">[System] Server maintenance in 1h</div>
+            <div class="chat-msg guild">[Guild] Neo: anyone on?</div>
+            <div class="chat-msg world">我爱昶妞</div>
+        </div>
+
+        <!-- Right Nav -->
+        <div class="right-nav">
+            <div class="nav-item active"><span class="nav-text">BATTLE</span></div>
+            <div class="nav-item"><span class="nav-text">HEROES</span></div>
+            <div class="nav-item"><span class="nav-text">ARMORY</span></div>
+            <div class="nav-item"><span class="nav-text">STORE</span></div>
+            <div class="nav-item"><span class="nav-text">MISSIONS</span></div>
+        </div>
+
+        <!-- Start Button -->
+        <div class="action-container">
+            <button class="start-btn">
+                <span>START MATCH</span>
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        // Adjust scaling based on window size to keep the 1920x1080 aspect ratio
+        function resizeContainer() {
+            const container = document.getElementById('gameContainer');
+            const windowWidth = window.innerWidth;
+            const windowHeight = window.innerHeight;
+            
+            const scaleX = windowWidth / 1920;
+            const scaleY = windowHeight / 1080;
+            const scale = Math.min(scaleX, scaleY);
+            
+            container.style.transform = `scale(${scale})`;
+        }
+
+        window.addEventListener('resize', resizeContainer);
+        resizeContainer(); // Initial call
+    </script>
+</body>
+</html>

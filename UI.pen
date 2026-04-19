@@ -1,0 +1,560 @@
+{
+  "version": "2.11",
+  "children": [
+    {
+      "type": "frame",
+      "id": "bi8Au",
+      "x": 0,
+      "y": 0,
+      "name": "Frame",
+      "clip": true,
+      "width": 1920,
+      "height": 1080,
+      "fill": "#111111",
+      "layout": "none",
+      "children": [
+        {
+          "type": "rectangle",
+          "id": "0WIrD",
+          "x": 0,
+          "y": 0,
+          "name": "bg",
+          "fill": {
+            "type": "image",
+            "enabled": true,
+            "url": "./images/generated-1776570259633.png",
+            "mode": "fill"
+          },
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "type": "frame",
+          "id": "ECGIJ",
+          "x": 0,
+          "y": 0,
+          "name": "topBar",
+          "width": 1920,
+          "height": 120,
+          "layout": "none",
+          "children": [
+            {
+              "type": "frame",
+              "id": "BxcD6",
+              "x": 60,
+              "y": 40,
+              "name": "profileBox",
+              "width": 350,
+              "height": 100,
+              "fill": "#141414cc",
+              "cornerRadius": 8,
+              "gap": 16,
+              "padding": [
+                10,
+                20,
+                10,
+                10
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "ellipse",
+                  "id": "Y4Qux",
+                  "name": "avatar",
+                  "fill": {
+                    "type": "image",
+                    "enabled": true,
+                    "url": "./images/generated-1776570253674.png",
+                    "mode": "fill"
+                  },
+                  "width": 70,
+                  "height": 70
+                },
+                {
+                  "type": "frame",
+                  "id": "lTUPV",
+                  "name": "nameStack",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "8w0j8",
+                      "name": "playerName",
+                      "fill": "#FFFFFF",
+                      "content": "PLAYER ONE",
+                      "fontFamily": "Impact",
+                      "fontSize": 28,
+                      "fontWeight": "bold"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "1YBkz",
+                      "name": "levelBadge",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "KKVQU",
+                          "name": "lvlBox",
+                          "width": 30,
+                          "height": 30,
+                          "fill": "#222222",
+                          "cornerRadius": 4,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "K3Kpg",
+                              "name": "lvlTxt",
+                              "fill": "#E0AA00",
+                              "content": "12",
+                              "fontFamily": "Inter",
+                              "fontSize": 14,
+                              "fontWeight": "bold"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "dB4vN",
+                          "name": "vipTxt",
+                          "fill": "#FF3333",
+                          "content": "VIP 5",
+                          "fontFamily": "Impact",
+                          "fontSize": 16,
+                          "fontWeight": "bold"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "dcyaT",
+              "x": 1450,
+              "y": 40,
+              "name": "currBox",
+              "gap": 24,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "OtJ1W",
+                  "name": "diaBox",
+                  "fill": "#00000099",
+                  "cornerRadius": 20,
+                  "gap": 8,
+                  "padding": [
+                    8,
+                    16,
+                    8,
+                    8
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "FomM2",
+                      "name": "diaIcon",
+                      "fill": "#00FFFF",
+                      "width": 24,
+                      "height": 24
+                    },
+                    {
+                      "type": "text",
+                      "id": "EPpHd",
+                      "name": "diaTxt",
+                      "fill": "#FFFFFF",
+                      "content": "2,346",
+                      "fontFamily": "Impact",
+                      "fontSize": 20,
+                      "fontWeight": "bold"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "JrAhC",
+                      "name": "diaAdd",
+                      "width": 24,
+                      "height": 24,
+                      "fill": "#333333",
+                      "cornerRadius": 12,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "R21Qd",
+                          "name": "diaPlus",
+                          "fill": "#E0AA00",
+                          "content": "+",
+                          "fontFamily": "Inter",
+                          "fontSize": 16,
+                          "fontWeight": "bold"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "kB0nc",
+                  "name": "goldBox",
+                  "fill": "#00000099",
+                  "cornerRadius": 20,
+                  "gap": 8,
+                  "padding": [
+                    8,
+                    16,
+                    8,
+                    8
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "cJzlN",
+                      "name": "goldIcon",
+                      "fill": "#E0AA00",
+                      "width": 24,
+                      "height": 24
+                    },
+                    {
+                      "type": "text",
+                      "id": "9IWBp",
+                      "name": "goldTxt",
+                      "fill": "#FFFFFF",
+                      "content": "7,986,980",
+                      "fontFamily": "Impact",
+                      "fontSize": 20,
+                      "fontWeight": "bold"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "GdwiU",
+                      "name": "goldAdd",
+                      "width": 24,
+                      "height": 24,
+                      "fill": "#333333",
+                      "cornerRadius": 12,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "i6HJW",
+                          "name": "goldPlus",
+                          "fill": "#E0AA00",
+                          "content": "+",
+                          "fontFamily": "Inter",
+                          "fontSize": 16,
+                          "fontWeight": "bold"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "XH2BY",
+          "x": 60,
+          "y": 200,
+          "name": "leftBox",
+          "layout": "vertical",
+          "gap": 24,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "oG078",
+              "name": "btn1",
+              "width": 60,
+              "height": 60,
+              "fill": "#00000099",
+              "cornerRadius": 30,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "ellipse",
+                  "id": "ImKIA",
+                  "name": "ic1",
+                  "fill": "#FFFFFF",
+                  "width": 24,
+                  "height": 24
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "gbzFj",
+              "name": "btn2",
+              "width": 60,
+              "height": 60,
+              "fill": "#00000099",
+              "cornerRadius": 30,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "rectangle",
+                  "id": "n8s42",
+                  "name": "ic2",
+                  "fill": "#FFFFFF",
+                  "width": 24,
+                  "height": 24
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "8f3MR",
+              "name": "btn3",
+              "width": 60,
+              "height": 60,
+              "fill": "#00000099",
+              "cornerRadius": 30,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 12,
+                  "id": "IscJt",
+                  "name": "ic3",
+                  "fill": "#FFFFFF",
+                  "width": 24,
+                  "height": 24
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "2t6bt",
+              "name": "btn4",
+              "width": 60,
+              "height": 60,
+              "fill": "#00000099",
+              "cornerRadius": 30,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "rectangle",
+                  "id": "vWsRU",
+                  "name": "ic4",
+                  "fill": "#FFFFFF",
+                  "width": 24,
+                  "height": 24
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "r5ZHe",
+          "x": 60,
+          "y": 850,
+          "name": "chatBox",
+          "width": 400,
+          "height": 150,
+          "fill": "#00000080",
+          "cornerRadius": 8,
+          "layout": "vertical",
+          "gap": 8,
+          "padding": 16,
+          "children": [
+            {
+              "type": "text",
+              "id": "hV2rw",
+              "name": "c1",
+              "fill": "#FFFFFF",
+              "content": "我爱昶妞",
+              "fontFamily": "Noto Sans SC",
+              "fontSize": 16,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "5ANPk",
+              "name": "c2",
+              "fill": "#E0AA00",
+              "content": "[System] Server maintenance in 1h",
+              "fontFamily": "Inter",
+              "fontSize": 16,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "gLZS8",
+              "name": "c3",
+              "fill": "#00FFFF",
+              "content": "[Guild] Neo: anyone on?",
+              "fontFamily": "Inter",
+              "fontSize": 16,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "KhaK4",
+          "x": 1620,
+          "y": 160,
+          "name": "rightNav",
+          "width": 300,
+          "height": 760,
+          "fill": "#111111",
+          "layout": "vertical",
+          "gap": 4,
+          "padding": [
+            24,
+            0
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "N4D0g",
+              "name": "t1",
+              "width": 200,
+              "height": 60,
+              "fill": "#E0AA00",
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "ZPKIm",
+                  "name": "txt1",
+                  "fill": "#000000",
+                  "content": "BATTLE",
+                  "fontFamily": "Inter",
+                  "fontSize": 22,
+                  "fontWeight": "bold"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "3wrZ9",
+              "name": "t2",
+              "width": 200,
+              "height": 60,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "ofbwd",
+                  "name": "txt2",
+                  "fill": "#AAAAAA",
+                  "content": "HEROES",
+                  "fontFamily": "Inter",
+                  "fontSize": 20,
+                  "fontWeight": "bold"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "nM22M",
+              "name": "t3",
+              "width": 200,
+              "height": 60,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "gfkhm",
+                  "name": "txt3",
+                  "fill": "#AAAAAA",
+                  "content": "ARMORY",
+                  "fontFamily": "Inter",
+                  "fontSize": 20,
+                  "fontWeight": "bold"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "DqajC",
+              "name": "t4",
+              "width": 200,
+              "height": 60,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "KUoRZ",
+                  "name": "txt4",
+                  "fill": "#AAAAAA",
+                  "content": "STORE",
+                  "fontFamily": "Inter",
+                  "fontSize": 20,
+                  "fontWeight": "bold"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "m3qx4",
+              "name": "t5",
+              "width": 200,
+              "height": 60,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "Gau9H",
+                  "name": "txt5",
+                  "fill": "#AAAAAA",
+                  "content": "MISSIONS",
+                  "fontFamily": "Inter",
+                  "fontSize": 20,
+                  "fontWeight": "bold"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "MmHpF",
+          "x": 1520,
+          "y": 900,
+          "name": "startBtn",
+          "width": 300,
+          "height": 80,
+          "fill": "#E0AA00",
+          "cornerRadius": 4,
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "ZenGz",
+              "name": "startTxt",
+              "fill": "#000000",
+              "content": "START MATCH",
+              "fontFamily": "Inter",
+              "fontSize": 32,
+              "fontWeight": "bold"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
